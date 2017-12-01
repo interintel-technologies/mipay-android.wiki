@@ -1,16 +1,20 @@
 ### Quick Setup
-- Add the JitPack repository to your build file 
-Add it in your `build.gradle` at the end of repositories:
+To utilize the payment functionality on mipay, the 3rd party application will need to be set up as per the instructions below;
+
+* Add the JitPack repository to your build file 
 ```
 repositories {
     // ...
     maven { url "https://jitpack.io" }
 }
 ```
-       
-- Add **mipay** dependency
-```
+* Add it in your `build.gradle` at the end of repositories
 
+
+       
+* Add **mipay** dependency
+
+```
 dependencies {
         //...
         compile 'com.github.interintel-opensource:mipay-android:v1.0.2'
@@ -20,7 +24,7 @@ dependencies {
 
 ### Usage
 
-Payment methods include
+The following Payment methods are supported.
 ```
     Mipay.pmCARD            // CARD
     Mipay.pmM_PESA          // M-PESA
@@ -30,11 +34,13 @@ Payment methods include
 
 ```
 
-#### Checkout
-To obtain a `reference`,   
-a service user must have made a prior service request (SALE ORDER) to obtain a reference to use in 
-the request.   
-A reference can only be used once and would no longer be accessible once a payment is made
+### Checkout
+To obtain a `Reference`, a service user must have made a prior service request (SALE ORDER) to obtain a reference to use in the request.
+
+A reference can only be used to make a payment request once, after which it is disabled.
+
+
+#### Sample Code
 
 ```java
 
@@ -47,9 +53,11 @@ A reference can only be used once and would no longer be accessible once a payme
 ```
 
 
-#### Sale
-To obtain `product_item_id`, the service user would be issued with the `product_item_id` Identifying the  
-product for sale and can be used repeatedly to make  multiple sales
+### Sale
+To obtain `product_item_id`, the service user will be issued with the `product_item_id` Identifying the  
+product. This code can be used multiple times.
+
+#### Sample Code
 ```java
 
     // inside an activity
@@ -65,8 +73,11 @@ product for sale and can be used repeatedly to make  multiple sales
 
     
 ```
-#### Order
-To obtain `cart_items`, the service (`ADD TO CART`) must have been done, and the items on cart obtained, 
+
+### Order
+Items on the cart, `cart_items`, will be obtained using the service (`ADD TO CART`)
+
+#### Sample Code
 ```java
 
     // inside an activity
@@ -81,6 +92,7 @@ To obtain `cart_items`, the service (`ADD TO CART`) must have been done, and the
 ```
 
 To get the result, you need to handle the intent
+
 ```java
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
